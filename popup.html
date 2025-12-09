@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      background: #1a1a2e;
+      color: #eee;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h1::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+    }
+    .master-toggle {
+      background: #252542;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+    }
+    .toggle-row:not(:last-child) {
+      border-bottom: 1px solid #333;
+    }
+    .toggle-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toggle-label span {
+      font-weight: 500;
+    }
+    .toggle-label small {
+      color: #888;
+      font-size: 11px;
+    }
+    .toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #444;
+      transition: 0.2s;
+      border-radius: 22px;
+    }
+    .slider::before {
+      position: absolute;
+      content: '';
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #4ade80;
+    }
+    input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #666;
+      margin: 12px 0 8px;
+    }
+    .options {
+      background: #252542;
+      border-radius: 8px;
+      padding: 4px 12px;
+    }
+    .disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Force Visible</h1>
+
+  <div class="master-toggle">
+    <div class="toggle-row">
+      <div class="toggle-label">
+        <span>Extension Enabled</span>
+        <small>Master toggle for all features</small>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="enabled" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="section-title">Features</div>
+  <div class="options" id="options">
+    <div class="toggle-row">
+      <div class="toggle-label">
+        <span>Spoof Visibility</span>
+        <small>Force tab to appear visible</small>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="visibilityState" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-label">
+        <span>Document Hidden</span>
+        <small>Always report document as not hidden</small>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="documentHidden" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-label">
+        <span>Has Focus</span>
+        <small>Always report document has focus</small>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="hasFocus" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-label">
+        <span>Block Visibility Events</span>
+        <small>Prevent visibilitychange listeners</small>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="blockVisibilityChange" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-label">
+        <span>Block Blur Events</span>
+        <small>Prevent window blur listeners</small>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="blockBlur" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-label">
+        <span>Block Keypresses</span>
+        <small>Prevent sites from detecting key events</small>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="blockKeypress">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
